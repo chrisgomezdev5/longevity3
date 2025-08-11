@@ -1,40 +1,45 @@
-import { Object3D } from 'three'
+import { Object3D, ColorRepresentation } from 'three'
+import { ReactThreeFiber } from '@react-three/fiber'
 
 declare global {
   namespace JSX {
     interface IntrinsicElements {
       primitive: {
         object: Object3D
-        [key: string]: any
+        position?: ReactThreeFiber.Vector3
+        rotation?: ReactThreeFiber.Euler
+        scale?: ReactThreeFiber.Vector3
+        [key: string]: unknown
       }
       ambientLight: {
         intensity?: number
-        color?: string | number
-        [key: string]: any
+        color?: ColorRepresentation
+        position?: ReactThreeFiber.Vector3
+        [key: string]: unknown
       }
       directionalLight: {
         intensity?: number
-        color?: string | number
-        position?: [number, number, number]
-        [key: string]: any
+        color?: ColorRepresentation
+        position?: ReactThreeFiber.Vector3
+        [key: string]: unknown
       }
       pointLight: {
         intensity?: number
-        color?: string | number
-        position?: [number, number, number]
-        [key: string]: any
+        color?: ColorRepresentation
+        position?: ReactThreeFiber.Vector3
+        [key: string]: unknown
       }
       mesh: {
-        position?: [number, number, number]
-        rotation?: [number, number, number]
-        scale?: [number, number, number]
-        [key: string]: any
+        position?: ReactThreeFiber.Vector3
+        rotation?: ReactThreeFiber.Euler
+        scale?: ReactThreeFiber.Vector3
+        [key: string]: unknown
       }
       group: {
-        position?: [number, number, number]
-        rotation?: [number, number, number]
-        scale?: [number, number, number]
-        [key: string]: any
+        position?: ReactThreeFiber.Vector3
+        rotation?: ReactThreeFiber.Euler
+        scale?: ReactThreeFiber.Vector3
+        [key: string]: unknown
       }
     }
   }

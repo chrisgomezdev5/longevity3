@@ -1,6 +1,6 @@
 // components/ColorableModel.tsx
 'use client';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Canvas, useFrame, ThreeEvent } from '@react-three/fiber';
 import { OrbitControls, useGLTF } from '@react-three/drei';
 import { Suspense, useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
@@ -13,7 +13,7 @@ interface ColorableModelProps {
 function InteractiveModel({ modelPath, colorConfig }: ColorableModelProps) {
   const { scene, materials } = useGLTF(modelPath);
   const [hoveredObject, setHoveredObject] = useState<string | null>(null);
-  const modelRef = useRef<THREE.Group>();
+  const modelRef = useRef<THREE.Group>(null);
 
   // Apply colors from config
   useEffect(() => {
@@ -54,7 +54,7 @@ function InteractiveModel({ modelPath, colorConfig }: ColorableModelProps) {
     <primitive
       ref={modelRef}
       object={scene}
-      onPointerOver={(e) => {
+      onPointerOver={(e: ThreeEvent<PointerEvent>) => {
         e.stopPropagation();
         if (e.object instanceof THREE.Mesh) {
           setHoveredObject(e.object.name);
@@ -65,7 +65,7 @@ function InteractiveModel({ modelPath, colorConfig }: ColorableModelProps) {
           }
         }
       }}
-      onPointerOut={(e) => {
+      onPointerOut={(e: ThreeEvent<PointerEvent>) => {
         e.stopPropagation();
         if (e.object instanceof THREE.Mesh) {
           setHoveredObject(null);
@@ -76,7 +76,7 @@ function InteractiveModel({ modelPath, colorConfig }: ColorableModelProps) {
           }
         }
       }}
-      onClick={(e) => {
+      onClick={(e: ThreeEvent<MouseEvent>) => {
         e.stopPropagation();
         if (e.object instanceof THREE.Mesh) {
           // Change color on click
